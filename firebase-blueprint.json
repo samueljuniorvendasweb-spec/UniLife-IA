@@ -1,0 +1,673 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Representa um perfil de usuário dentro da aplicação UniLife IA.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador único para a entidade UserProfile."
+        },
+        "email": {
+          "type": "string",
+          "description": "Endereço de e-mail do usuário.",
+          "format": "email"
+        },
+        "name": {
+          "type": "string",
+          "description": "Nome completo do usuário."
+        },
+        "age": {
+          "type": "number",
+          "description": "Idade do usuário."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "URL da imagem de perfil do usuário.",
+          "format": "uri"
+        },
+        "gender": {
+          "type": "string",
+          "description": "Gênero do usuário (male, female, other)."
+        },
+        "weight": {
+          "type": "number",
+          "description": "Peso do usuário em kg."
+        },
+        "height": {
+          "type": "number",
+          "description": "Altura do usuário em metros."
+        },
+        "assistantName": {
+          "type": "string",
+          "description": "Nome personalizado para o assistente de IA."
+        },
+        "assistantGender": {
+          "type": "string",
+          "description": "Gênero visual para o assistente (male, female)."
+        },
+        "assistantVoice": {
+          "type": "string",
+          "description": "Voz para o assistente (male, female)."
+        },
+        "plan": {
+          "type": "string",
+          "description": "O plano de assinatura do usuário (ex: free, weekly, pro)."
+        },
+        "role": {
+          "type": "string",
+          "description": "Papel do usuário (ex: user, admin)."
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "name"
+      ]
+    },
+    "DiaryEntry": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "DiaryEntry",
+      "type": "object",
+      "description": "Representa uma única entrada no diário de um usuário.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador único para a entidade DiaryEntry."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Referência ao UserProfile. (Relacionamento: UserProfile 1:N DiaryEntry)"
+        },
+        "diaryType": {
+          "type": "string",
+          "description": "Tipo de diário (ex: health, wellness, finance, career)."
+        },
+        "entryDate": {
+          "type": "string",
+          "description": "Data da entrada do diário.",
+          "format": "date-time"
+        },
+        "data": {
+          "type": "string",
+          "description": "String JSON contendo os dados da entrada do diário (ex: horas de sono, dieta, humor)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "diaryType",
+        "entryDate",
+        "data"
+      ]
+    },
+    "ActionTask": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ActionTask",
+      "type": "object",
+      "description": "Representa uma única tarefa de ação gerada pela análise de IA.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador único para a entidade ActionTask."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Referência ao UserProfile. (Relacionamento: UserProfile 1:N ActionTask)"
+        },
+        "taskDescription": {
+          "type": "string",
+          "description": "Descrição da tarefa de ação."
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "Data de vencimento para a tarefa de ação.",
+          "format": "date-time"
+        },
+        "isCompleted": {
+          "type": "boolean",
+          "description": "Indica se a tarefa está concluída."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "taskDescription",
+        "dueDate",
+        "isCompleted"
+      ]
+    },
+    "Analysis": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Analysis",
+      "type": "object",
+      "description": "Representa uma análise gerada por IA das entradas de diário de um usuário.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador único para a entidade Analysis."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Referência ao UserProfile. (Relacionamento: UserProfile 1:N Analysis)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de quando a análise foi criada."
+        },
+        "vitalityScore": {
+          "type": "number"
+        },
+        "focusScore": {
+          "type": "number"
+        },
+        "wellnessScore": {
+          "type": "number"
+        },
+        "financialHealthScore": {
+          "type": "number"
+        },
+        "diagnosis": {
+          "type": "string"
+        },
+        "actionPlan": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "createdAt"
+      ]
+    },
+    "AppConfig": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AppConfig",
+      "type": "object",
+      "description": "Armazena configurações globais da aplicação, incluindo conteúdo da landing page.",
+      "properties": {
+        "id": { "type": "string" },
+        "appName": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "hologramImageUrlMale": { "type": "string" },
+        "hologramImageUrlFemale": { "type": "string" },
+        "assistantImageUrl": { "type": "string" },
+        "assistantImageUrlFemale": { "type": "string" },
+        "landingHeroTitle": { "type": "string" },
+        "landingHeroSubtitle": { "type": "string" },
+        "landingHeroImage": { "type": "string" },
+        "landingFeature1Title": { "type": "string" },
+        "landingFeature1Desc": { "type": "string" },
+        "landingFeature2Title": { "type": "string" },
+        "landingFeature2Desc": { "type": "string" },
+        "landingFeature3Title": { "type": "string" },
+        "landingFeature3Desc": { "type": "string" },
+        "landingFeature4Title": { "type": "string" },
+        "landingFeature4Desc": { "type": "string" },
+        "landingMobileTitle": { "type": "string" },
+        "landingMobileDesc": { "type": "string" },
+        "landingMobileCarousel": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "landingAiTitle": { "type": "string" },
+        "landingAiDesc": { "type": "string" },
+        "footerContact": { "type": "string" },
+        "footerCnpj": { "type": "string" }
+      }
+    },
+    "GameData": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GameData",
+      "type": "object",
+      "description": "Representa o estado consolidado do minijogo 'Sincronia do Assistente' para um usuário.",
+      "properties": {
+        "saude": {
+          "type": "number",
+          "description": "Pontuação de saúde do assistente (0-100)."
+        },
+        "bem_estar": {
+          "type": "number",
+          "description": "Pontuação de bem-estar do assistente (0-100)."
+        },
+        "carreira": {
+          "type": "number",
+          "description": "Pontuação de carreira do assistente (0-100)."
+        },
+        "financas": {
+          "type": "number",
+          "description": "Pontuação de finanças do assistente (0-100)."
+        },
+        "last_update": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp da última vez que o estado foi atualizado, usado para calcular o decaimento."
+        },
+        "last_full_recharge": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp da última vez que um tópico foi totalmente recarregado para 100%."
+        },
+        "saude_level": {
+          "type": "number",
+          "description": "Nível da fase atual para o minijogo de Saúde."
+        },
+        "bem_estar_level": {
+          "type": "number",
+          "description": "Nível da fase atual para o minijogo de Bem-estar."
+        },
+        "carreira_level": {
+          "type": "number",
+          "description": "Nível da fase atual para o minijogo de Carreira."
+        },
+        "financas_level": {
+          "type": "number",
+          "description": "Nível da fase atual para o minijogo de Finanças."
+        },
+        "completion_counts": {
+          "type": "object",
+          "description": "Mapa para rastrear o número de vezes que cada tópico do jogo foi concluído.",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "saude",
+        "bem_estar",
+        "carreira",
+        "financas",
+        "last_update"
+      ]
+    },
+    "DashboardDiagnostic": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "DashboardDiagnostic",
+      "type": "object",
+      "description": "Armazena o diagnóstico geral, ajuda e evolução para um tópico principal do dashboard.",
+      "properties": {
+        "topico": {
+          "type": "string",
+          "description": "O tópico do diagnóstico (ex: saude, bem_estar, financas, carreira)."
+        },
+        "diagnostico": {
+          "type": "string",
+          "description": "O texto do diagnóstico geral para este tópico."
+        },
+        "ajuda": {
+          "type": "string",
+          "description": "Sugestões de ajuda para este tópico."
+        },
+        "evolucao": {
+          "type": "string",
+          "description": "A evolução esperada ao seguir as sugestões."
+        }
+      },
+      "required": [
+        "topico",
+        "diagnostico",
+        "ajuda",
+        "evolucao"
+      ]
+    },
+    "ChatKeyword": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChatKeyword",
+      "type": "object",
+      "description": "Representa uma base de conhecimento para o chat, baseada em palavras-chave.",
+      "properties": {
+        "palavra_chave": {
+          "type": "string",
+          "description": "A palavra-chave que aciona esta resposta."
+        },
+        "topico": {
+          "type": "string",
+          "description": "O tópico relacionado à palavra-chave."
+        },
+        "grau": {
+          "type": "number",
+          "description": "O grau de severidade do sintoma (1-10)."
+        },
+        "resposta": {
+          "type": "string",
+          "description": "A resposta que o bot dará quando a palavra-chave for acionada."
+        },
+        "prevencao": {
+          "type": "string",
+          "description": "Texto sobre prevenção."
+        },
+        "cura": {
+          "type": "string",
+          "description": "Texto sobre cura ou manejo."
+        },
+        "ajuda": {
+          "type": "string",
+          "description": "Texto com dicas de ajuda."
+        },
+        "diagnostico": {
+          "type": "string",
+          "description": "Texto de diagnóstico contextualizado."
+        },
+        "evolucao": {
+          "type": "string",
+          "description": "Texto sobre a evolução esperada."
+        }
+      },
+      "required": [
+        "palavra_chave",
+        "topico",
+        "grau",
+        "resposta"
+      ]
+    },
+    "UserBadge": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserBadge",
+      "type": "object",
+      "description": "Representa uma conquista (badge) que um usuário ganhou.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID da badge, ex: 'saude_mastery'."
+        },
+        "earnedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de quando a badge foi ganha."
+        }
+      },
+      "required": [
+        "id",
+        "earnedAt"
+      ]
+    },
+    "Goal": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Goal",
+      "type": "object",
+      "description": "Representa uma meta definida pelo usuário.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID único da meta."
+        },
+        "userId": {
+          "type": "string",
+          "description": "ID do usuário proprietário da meta."
+        },
+        "name": {
+          "type": "string",
+          "description": "Nome da meta."
+        },
+        "objective": {
+          "type": "string",
+          "description": "Descrição do objetivo da meta."
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data de início da meta."
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data final da meta."
+        },
+        "term": {
+          "type": "string",
+          "enum": [
+            "short",
+            "medium",
+            "long"
+          ],
+          "description": "Prazo da meta (curto, médio, longo)."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not-started",
+            "in-progress",
+            "completed",
+            "stopped"
+          ],
+          "description": "Status atual da meta."
+        },
+        "feeling": {
+          "type": "string",
+          "enum": [
+            "happy",
+            "anxious",
+            "motivated",
+            "overwhelmed",
+            "neutral"
+          ],
+          "description": "Sentimento do usuário sobre a meta."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de quando a meta foi criada."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "objective",
+        "startDate",
+        "endDate",
+        "term",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Armazena informações do perfil do usuário. Propriedade baseada no caminho para dados privados.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "O identificador único para o usuário."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/diaryEntries/{entryId}",
+        "definition": {
+          "entityName": "DiaryEntry",
+          "schema": {
+            "$ref": "#/backend/entities/DiaryEntry"
+          },
+          "description": "Armazena entradas de diário para um usuário específico. Inclui 'userId' desnormalizado para independência de autorização.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "O identificador único para o usuário."
+            },
+            {
+              "name": "entryId",
+              "description": "O identificador único para a entrada do diário."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/actionTasks/{taskId}",
+        "definition": {
+          "entityName": "ActionTask",
+          "schema": {
+            "$ref": "#/backend/entities/ActionTask"
+          },
+          "description": "Armazena tarefas de ação para um usuário específico. Inclui 'userId' desnormalizado para independência de autorização.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "O identificador único para o usuário."
+            },
+            {
+              "name": "taskId",
+              "description": "O identificador único para a tarefa de ação."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/analyses/{analysisId}",
+        "definition": {
+          "entityName": "Analysis",
+          "schema": {
+            "$ref": "#/backend/entities/Analysis"
+          },
+          "description": "Armazena análises geradas por IA para um usuário específico. Inclui 'userId' desnormalizado para independência de autorização.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "O identificador único para o usuário."
+            },
+            {
+              "name": "analysisId",
+              "description": "O identificador único para a análise."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/gameData/state",
+        "definition": {
+          "entityName": "GameData",
+          "schema": {
+            "$ref": "#/backend/entities/GameData"
+          },
+          "description": "Armazena o estado do jogo do assistente para um usuário específico. É um único documento.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "O identificador único para o usuário."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/user_badges/{badgeId}",
+        "definition": {
+          "entityName": "UserBadge",
+          "schema": {
+            "$ref": "#/backend/entities/UserBadge"
+          },
+          "description": "Armazena as conquistas que um usuário ganhou. A existência de um documento indica que a badge foi ganha.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "O identificador único para o usuário."
+            },
+            {
+              "name": "badgeId",
+              "description": "O identificador da badge (ex: saude_mastery)."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/goals/{goalId}",
+        "definition": {
+          "entityName": "Goal",
+          "schema": {
+            "$ref": "#/backend/entities/Goal"
+          },
+          "description": "Armazena as metas de um usuário específico.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "O ID único do usuário."
+            },
+            {
+              "name": "goalId",
+              "description": "O ID único da meta."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/appConfig/main",
+        "definition": {
+          "entityName": "AppConfig",
+          "schema": {
+            "$ref": "#/backend/entities/AppConfig"
+          },
+          "description": "Armazena configurações globais da aplicação."
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "roles_admin",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Coleção para denotar papéis de administrador. A existência de um documento com um ID de usuário indica privilégios de administrador. O conteúdo é ignorado (existência sobre conteúdo).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "O identificador único para o usuário com privilégios de administrador."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/dashboard/{topicId}",
+        "definition": {
+          "entityName": "DashboardDiagnostic",
+          "schema": {
+            "$ref": "#/backend/entities/DashboardDiagnostic"
+          },
+          "description": "Armazena diagnósticos gerais por tópico para exibição no dashboard.",
+          "params": [
+            {
+              "name": "topicId",
+              "description": "O identificador do tópico (ex: saude, bem_estar)."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/chat_palavras_chave/{keywordId}",
+        "definition": {
+          "entityName": "ChatKeyword",
+          "schema": {
+            "$ref": "#/backend/entities/ChatKeyword"
+          },
+          "description": "Base de conhecimento para o chat-bot, indexada por palavra-chave.",
+          "params": [
+            {
+              "name": "keywordId",
+              "description": "O identificador único para a entrada de palavra-chave."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "A estrutura do Firestore foi projetada para garantir independência de autorização, clareza e escalabilidade para a aplicação UniLife IA. Os dados do usuário são armazenados em `/users/{userId}` para dados privados. As entradas do diário e as tarefas de ação são estruturadas como subcoleções sob o documento de cada usuário para facilitar a consulta. A configuração global fica em `/appConfig/main`, e os papéis de administrador são gerenciados em `/roles_admin/{uid}`. Foram adicionadas as coleções `/dashboard` e `/chat_palavras_chave` para armazenar a base de conhecimento da aplicação. Estes dados são de leitura pública para usuários autenticados, mas a escrita é restrita ao console do Firebase para garantir a integridade dos dados que alimentam a IA."
+  }
+}

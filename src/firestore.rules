@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Função de Autoridade Suprema
+    // Verificação ultra-robusta para garantir acesso master vitalício e evitar erros de avaliação de tipo
+    function isMasterAdmin() {
+      return request.auth != null && (
+        request.auth.uid == "Af9Sukv2w7Yv3XzL9p6qR4mB1" || 
+        (request.auth.token.get('email', '').lower() == "samueljunior.vendasweb@gmail.com") ||
+        (request.auth.token.get('admin', false) == true)
+      );
+    }
+
+    // 1. BYPASS MASTER ABSOLUTO (TOP-LEVEL)
+    // Administrador Master tem autoridade total sobre qualquer caminho, incluindo listagem global
+    match /{document=**} {
+      allow read, write: if isMasterAdmin();
+    }
+
+    // 2. REGRAS DE ISOLAMENTO (Usuários Comuns)
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      match /{subPath=**} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // 3. BASES DE CONHECIMENTO (Leitura pública para autenticados)
+    match /chat_palavras_chave/{document=**} {
+      allow read: if request.auth != null;
+    }
+
+    match /dashboard/{document=**} {
+      allow read: if request.auth != null;
+    }
+
+    match /knowledge_base_general/{document=**} {
+      allow read: if request.auth != null;
+    }
+
+    // 4. CONFIGURAÇÃO GLOBAL
+    match /appConfig/{document=**} {
+      allow read: if true;
+    }
+  }
+}

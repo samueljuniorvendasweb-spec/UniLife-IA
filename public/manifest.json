@@ -1,0 +1,24 @@
+
+{
+  "name": "UniLife IA",
+  "short_name": "UniLife",
+  "description": "Diagnóstico Sistêmico para sua Vida",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#00BCD4",
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/dyywattlc/image/upload/v1739194244/unilife-icon-192_pvnfzv.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://res.cloudinary.com/dyywattlc/image/upload/v1739194244/unilife-icon-512_qfzv7z.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

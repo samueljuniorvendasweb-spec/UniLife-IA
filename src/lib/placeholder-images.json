@@ -1,0 +1,46 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Abstract network of glowing nodes and lines on a dark background, representing interconnected data.",
+      "imageUrl": "https://images.unsplash.com/photo-1738082956220-a1f20a8632ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMG5ldHdvcmt8ZW58MHx8fHwxNzcwMzU0MzAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract network"
+    },
+    {
+      "id": "avatar-male",
+      "description": "Placeholder for a male user's avatar.",
+      "imageUrl": "https://images.unsplash.com/photo-1594672830234-ba4cfe1202dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFuJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcwMzAxMTc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-female",
+      "description": "Placeholder for a female user's avatar.",
+      "imageUrl": "https://images.unsplash.com/photo-1610655507808-a59293f4e332?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc3MDQwMjYzMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "assistant-male",
+      "description": "Image of a male AI assistant.",
+      "imageUrl": "https://images.unsplash.com/photo-1768400730810-5c4398d58ae7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyb2JvdCUyMGlsbHVzdHJhdGlvbnxlbnwwfHx8fDE3NzA0MDQwODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "robot illustration"
+    },
+    {
+      "id": "assistant-female",
+      "description": "Image of a female AI assistant.",
+      "imageUrl": "https://images.unsplash.com/photo-1731985996387-381ac231e122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyb2JvdCUyMHdvbWFufGVufDB8fHx8MTc3MDQwNDA4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "robot woman"
+    },
+    {
+      "id": "hologram-male",
+      "description": "Hologram of a male figure.",
+      "imageUrl": "https://images.unsplash.com/photo-1622024773508-c7567eb2835b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxob2xvZ3JhbSUyMG1hbnxlbnwwfHx8fDE3NzA0MDQwODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hologram man"
+    },
+    {
+      "id": "hologram-female",
+      "description": "Hologram of a female figure.",
+      "imageUrl": "https://picsum.photos/seed/7/400/600",
+      "imageHint": "hologram woman"
+    }
+  ]
+}

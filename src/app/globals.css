@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%; /* Near Black */
+    --foreground: 210 20% 98%; /* White */
+
+    --card: 0 0% 100% / 0.05; /* Vidro Negro sutil */
+    --card-foreground: 210 20% 98%;
+
+    --popover: 0 0% 4% / 0.8;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 184 100% 42%; /* #00BCD4 - Caribbean Blue/Cyan */
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 215 28% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 158 100% 50%; /* #00FF99 - Neon Green */
+    --accent-foreground: 0 0% 4%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 0 0% 100% / 0.1;
+    --input: 0 0% 100% / 0.1;
+    --ring: 184 100% 42%;
+
+    --radius: 0.5rem;
+
+    --chart-1: 158 100% 45%; /* Verde (Saúde) */
+    --chart-2: 48 96% 58%; /* Amarelo (Bem-estar) */
+    --chart-3: 184 100% 42%; /* Azul (Carreira) */
+    --chart-4: 262 82% 58%; /* Roxo (Finanças) */
+    --chart-5: 184 91% 52%;
+
+    /* Sidebar - Default Dark */
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 184 100% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 100% / 0.1;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 184 100% 42% / 0.2;
+    --sidebar-ring: 184 100% 42%;
+
+    --bg-aura-opacity: 0.15;
+  }
+
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100% / 0.4; /* Vidro Branco translúcido */
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100% / 0.8;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 184 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 158 100% 45%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 184 100% 42% / 0.15;
+    --input: 240 5.9% 90%;
+    --ring: 184 100% 42%;
+    
+    --sidebar-background: 184 100% 42%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 184 100% 42%;
+    --sidebar-accent: 0 0% 100% / 0.15;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 100% / 0.2;
+
+    --bg-aura-opacity: 0.08;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 210 20% 98%;
+    --card: 0 0% 100% / 0.05;
+    --card-foreground: 210 20% 98%;
+    --popover: 0 0% 4% / 0.8;
+    --popover-foreground: 210 20% 98%;
+    --primary: 184 100% 42%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 28% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 158 100% 50%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 0 0% 100% / 0.08;
+    --input: 0 0% 100% / 0.1;
+    --ring: 184 100% 42%;
+    
+    --chart-1: 158 100% 45%;
+    --chart-2: 48 96% 58%;
+    --chart-3: 184 100% 42%;
+    --chart-4: 262 82% 58%;
+    --chart-5: 184 91% 52%;
+
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 210 20% 98%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 0 0% 100% / 0.1;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 184 100% 42% / 0.2;
+    --sidebar-ring: 184 100% 42%;
+
+    --bg-aura-opacity: 0.15;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: none; /* Travando escala de fonte do sistema */
+    touch-action: manipulation;    /* Melhorando performance de toque */
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent; /* Padrão Mobile: Remove brilho azul ao tocar */
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 20% 20%, hsl(var(--primary) / var(--bg-aura-opacity)), transparent 30%),
+                radial-gradient(circle at 80% 70%, hsl(var(--accent) / var(--bg-aura-opacity)), transparent 30%);
+    animation: animate-lights 15s linear infinite;
+    z-index: -1;
+  }
+
+  /* REGRAS DE CONTRASTE MODO CLARO - Menos agressivas para respeitar cores específicas */
+  .light b:not([data-sidebar] *):not(button *):not(.text-white), 
+  .light strong:not([data-sidebar] *):not(button *):not(.text-white), 
+  .light .font-bold:not([data-sidebar] *):not(button):not(button *):not(.text-white),
+  .light .font-semibold:not([data-sidebar] *):not(button):not(button *):not(.text-white) {
+    color: hsl(var(--primary));
+  }
+
+  .light .text-muted-foreground {
+    color: hsl(var(--foreground) / 0.7);
+  }
+
+  /* Aplica cor do texto padrão em elementos de texto puro, mas permite que utilitários de cor (text-*) funcionem */
+  .light p:not([class*="text-"]), 
+  .light span:not([class*="text-"]):not(button *),
+  .light h1:not([class*="text-"]),
+  .light h2:not([class*="text-"]),
+  .light h3:not([class*="text-"]),
+  .light h4:not([class*="text-"]) {
+    color: hsl(var(--foreground));
+  }
+
+  /* EXCEÇÃO PARA O SIDEBAR: MANTER BRANCO SEMPRE */
+  [data-sidebar="sidebar"],
+  [data-sidebar="sidebar"] * {
+    color: hsl(var(--sidebar-foreground)) !important;
+  }
+
+  /* Estilo específico para o item ativo no Sidebar */
+  [data-sidebar="sidebar"] [data-active="true"],
+  [data-sidebar="sidebar"] .bg-sidebar-accent {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+  }
+
+  [data-sidebar="sidebar"] {
+    background-color: hsl(var(--sidebar-background)) !important;
+    border-right: 1px solid hsl(var(--sidebar-border)) !important;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  @keyframes animate-lights {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(20px, -30px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  @keyframes pulse-wave {
+    0% { transform: scale(0.5); opacity: 0.5; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+}
+
+@layer components {
+  .game-arena-background {
+    @apply relative flex h-full w-full flex-col items-center justify-center p-4 text-white;
+    background-color: hsl(var(--background));
+    background-image: radial-gradient(circle at center, hsl(var(--primary) / 0.3) 0%, transparent 60%);
+  }
+
+  .game-arena-background > * { @apply relative z-10; }
+  .pulse-wave-animation { animation: pulse-wave 1.5s ease-out; }
+}
+
+@layer utilities {
+  /* Scrollbar hide utility - Enhanced for all browsers */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+
+  /* Padrão Mobile: Área de Toque Mínima Profissional */
+  .touch-target {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
